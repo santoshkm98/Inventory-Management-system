@@ -1,0 +1,153 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-17T12:00:00.000Z",
+  "title": "Design System: Stores",
+  "extensions": {
+    "colorMeta": {
+      "forest-ink": { "role": "primary", "displayName": "Forest Ink", "canonical": "#14302B", "tonalRamp": ["#0B1B18", "#14302B", "#235149", "#357368", "#5E9488", "#8FB5AB", "#C3D9D2", "#E8F1EE"] },
+      "out-signal": { "role": "tertiary", "displayName": "Out Signal", "canonical": "#A3162F", "tonalRamp": ["#4A0A15", "#7A1024", "#A3162F", "#C2394B", "#D96A78", "#EB9DA6", "#F6CDD2", "#FBE9E6"] },
+      "low-signal": { "role": "tertiary", "displayName": "Low Amber", "canonical": "#C98700", "tonalRamp": ["#3D2800", "#6B4500", "#8F6100", "#C98700", "#E0A62E", "#EFC76A", "#F8E1A8", "#FCF1D4"] },
+      "ok-mark": { "role": "tertiary", "displayName": "Quiet Green-Grey", "canonical": "#8C9A92", "tonalRamp": ["#1D2622", "#34423B", "#52625A", "#6E7D75", "#8C9A92", "#AEBAB3", "#D0D8D3", "#E6EBE6"] },
+      "paper": { "role": "neutral", "displayName": "Paper", "canonical": "#ECEFEA", "tonalRamp": ["#2C332F", "#4A544E", "#6A766F", "#8E9A93", "#B4BEB8", "#D3DAD5", "#E4E9E2", "#F6F8F5"] },
+      "info-slate": { "role": "secondary", "displayName": "Slate Info", "canonical": "#3A4B62", "tonalRamp": ["#141B26", "#243247", "#3A4B62", "#5B6E88", "#8497B0", "#AEBCD0", "#D3DBE6", "#E4E9EF"] }
+    },
+    "typographyMeta": {
+      "figure": { "displayName": "Figure", "purpose": "KPI counts and header figures, tabular." },
+      "label": { "displayName": "Label", "purpose": "Uppercase table column headers and nav group labels." },
+      "code": { "displayName": "Code", "purpose": "Item codes and document numbers only." }
+    },
+    "shadows": [
+      { "name": "panel", "value": "0 1px 2px rgba(17,26,22,0.04)", "purpose": "Almost invisible resting edge on panels." },
+      { "name": "popover", "value": "0 18px 48px -16px rgba(0,0,0,0.4)", "purpose": "Notifications and account menu over content." },
+      { "name": "palette", "value": "0 24px 60px -20px rgba(0,0,0,0.5)", "purpose": "Command palette dialog over a 45% scrim." }
+    ],
+    "motion": [
+      { "name": "ease-out-expo", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Bars growing in on arrival and sidebar width change." },
+      { "name": "state-fast", "value": "150ms", "purpose": "Hover and border colour changes." },
+      { "name": "lift", "value": "180ms", "purpose": "KPI tile lift and page crossfade." },
+      { "name": "bar-grow", "value": "700ms", "purpose": "Meter and division bar entrance, once per screen." },
+      { "name": "count-up", "value": "520ms", "purpose": "Headline counts on dashboard arrival." }
+    ],
+    "breakpoints": [
+      { "name": "min-width", "value": "1024px" },
+      { "name": "stack", "value": "1100px" },
+      { "name": "sidebar-rail", "value": "1360px" },
+      { "name": "container-drop-supplier", "value": "1000px" },
+      { "name": "container-drop-min", "value": "780px" },
+      { "name": "container-drop-days", "value": "660px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one main action per view.",
+      "html": "<button class='ds-btn-primary'>+ Request 800</button>",
+      "css": ".ds-btn-primary{height:40px;padding:0 16px;border-radius:10px;border:1px solid #14302B;background:#14302B;color:#fff;font:600 14px 'Public Sans',system-ui,sans-serif;cursor:pointer;transition:filter .15s,transform .1s}.ds-btn-primary:hover{filter:brightness(1.12)}.ds-btn-primary:active{transform:translateY(1px)}.ds-btn-primary:focus-visible{outline:2px solid #14302B;outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Supporting actions such as Adjust or All orders.",
+      "html": "<button class='ds-btn-secondary'>Adjust</button>",
+      "css": ".ds-btn-secondary{height:40px;padding:0 16px;border-radius:10px;border:1px solid #C0C8BE;background:#fff;color:#111A16;font:600 14px 'Public Sans',system-ui,sans-serif;cursor:pointer;transition:border-color .15s}.ds-btn-secondary:hover{border-color:#111A16}.ds-btn-secondary:focus-visible{outline:2px solid #14302B;outline-offset:2px}"
+    },
+    {
+      "name": "Status Chips",
+      "kind": "chip",
+      "refersTo": "chip-out",
+      "description": "Out, Low and OK. Always a shape plus a word.",
+      "html": "<span class='ds-chip ds-out'>Out</span> <span class='ds-chip ds-low'>Low</span> <span class='ds-chip ds-ok'>OK</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 8px;border-radius:6px;font:600 12px 'Public Sans',system-ui,sans-serif}.ds-chip::before{content:'';width:7px;height:7px;background:currentColor;border-radius:50%}.ds-out{color:#A3162F;background:#FBE9E6}.ds-out::before{border-radius:1px}.ds-low{color:#85500A;background:#FCF1D4}.ds-low::before{border-radius:1px;transform:rotate(45deg)}.ds-ok{color:#3F5248;background:#E6EBE6}"
+    },
+    {
+      "name": "KPI Tile",
+      "kind": "card",
+      "refersTo": "kpi-tile-out",
+      "description": "Washed in the status colour when it is Out or Low. A link into the filtered list.",
+      "html": "<a class='ds-kpi' href='#'><span class='ds-kl'>Out of stock</span><span class='ds-kv'>9</span><span class='ds-kd'>+2 vs last week</span></a>",
+      "css": ".ds-kpi{display:flex;flex-direction:column;gap:2px;width:220px;padding:16px 20px;border:1px solid #EBC9C3;border-radius:12px;background:#FBE9E6;color:#111A16;text-decoration:none;font-family:'Public Sans',system-ui,sans-serif;transition:transform .18s}.ds-kpi:hover{transform:translateY(-2px)}.ds-kl{font-size:13px;font-weight:600;color:#3C4842}.ds-kv{font-size:40px;font-weight:600;line-height:1.05;letter-spacing:-.035em;color:#A3162F;font-variant-numeric:tabular-nums}.ds-kd{font-size:12px;font-weight:500;color:#A3162F}"
+    },
+    {
+      "name": "Needs Attention Row",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Item, one-line reason, days-left bar, status and action in one row.",
+      "html": "<div class='ds-row'><span class='ds-an'><b>Clear shield 3P A</b><small>For <b>ORD-3107</b> &middot; Bluewater Panels</small></span><span class='ds-am'><span class='ds-trk'><i style='width:26%'></i></span><b>4.3 d</b></span><span class='ds-chip2'>Low</span><button class='ds-b'>Request 800</button></div>",
+      "css": ".ds-row{display:grid;grid-template-columns:minmax(0,1fr) 140px 70px 120px;gap:16px;align-items:center;min-height:60px;padding:8px 0;border-top:1px solid #DCE1DA;font:14px 'Public Sans',system-ui,sans-serif;color:#111A16}.ds-an b{display:block;font-weight:600}.ds-an small{display:block;font-size:12px;color:#56635C}.ds-an small b{display:inline;color:#3C4842}.ds-am{display:flex;align-items:center;gap:10px}.ds-am b{font-weight:600}.ds-trk{position:relative;width:72px;height:20px;border-radius:5px;background:linear-gradient(90deg,#FBEAE7 0,#FBEAE7 33%,#FCF3DB 33%,#FCF3DB 66%,#E4E9E2 66%)}.ds-trk i{position:absolute;left:0;top:3px;bottom:3px;border-radius:3px;background:#C98700}.ds-chip2{justify-self:start;height:24px;padding:0 10px;border-radius:6px;background:#FCF1D4;color:#85500A;font:600 12px 'Public Sans';line-height:24px}.ds-b{height:32px;padding:0 12px;border-radius:10px;border:1px solid #C0C8BE;background:#fff;font:600 13px 'Public Sans';cursor:pointer}.ds-b:hover{border-color:#111A16}"
+    },
+    {
+      "name": "Level Meter",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "On hand against min. The tick marks the minimum and sits one third along on every row.",
+      "html": "<span class='ds-meter'><span class='ds-mt'><i style='width:22%'></i><b></b></span></span>",
+      "css": ".ds-mt{position:relative;display:block;width:112px;height:8px;border-radius:4px;background:#E4E9E2}.ds-mt i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:#C98700}.ds-mt b{position:absolute;left:33.33%;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:#111A16;border-radius:1px}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Quantity, note and select fields.",
+      "html": "<label class='ds-fld'><span>Quantity</span><input class='ds-input' type='number' value='1200'></label>",
+      "css": ".ds-fld{display:flex;flex-direction:column;gap:8px;width:240px;font-family:'Public Sans',system-ui,sans-serif}.ds-fld span{font-size:12px;font-weight:600;color:#3C4842}.ds-input{height:40px;padding:0 12px;border:1px solid #C0C8BE;border-radius:10px;background:#fff;color:#111A16;font:14px 'Public Sans',system-ui,sans-serif;outline:0;transition:border-color .15s,box-shadow .15s}.ds-input:focus{border-color:#14302B;box-shadow:0 0 0 3px rgba(20,48,43,.2)}"
+    },
+    {
+      "name": "Segmented Control",
+      "kind": "nav",
+      "refersTo": "button-secondary",
+      "description": "Status tabs with counts on stock, requests, orders and batches.",
+      "html": "<div class='ds-seg'><button aria-pressed='true'>All <small>100</small></button><button aria-pressed='false'>Low <small>33</small></button><button aria-pressed='false'>Out <small>9</small></button></div>",
+      "css": ".ds-seg{display:inline-flex;border:1px solid #C0C8BE;border-radius:10px;padding:3px;background:#fff;font-family:'Public Sans',system-ui,sans-serif}.ds-seg button{height:34px;padding:0 14px;border:0;border-radius:7px;background:none;color:#3C4842;font:600 14px 'Public Sans';display:flex;gap:8px;align-items:center;cursor:pointer;transition:background .15s,color .15s}.ds-seg button:hover{color:#111A16}.ds-seg button[aria-pressed=true]{background:#111A16;color:#fff}.ds-seg small{font-size:12px;opacity:.7;color:inherit}"
+    },
+    {
+      "name": "Sidebar Item",
+      "kind": "nav",
+      "refersTo": "nav-item-active",
+      "description": "Dark forest sidebar. The active item is a white tile; badges show counts.",
+      "html": "<div class='ds-side'><a class='ds-nv ds-act'>Stock <span>42</span></a><a class='ds-nv'>Requests <span>14</span></a></div>",
+      "css": ".ds-side{width:208px;padding:12px;background:#14302B;border-radius:12px;display:grid;gap:4px;font-family:'Public Sans',system-ui,sans-serif}.ds-nv{display:flex;align-items:center;height:42px;padding:0 12px;border-radius:10px;color:#D3E2DC;font-weight:500;transition:background .15s}.ds-nv:hover{background:rgba(255,255,255,.08);color:#fff}.ds-nv span{margin-left:auto;min-width:24px;height:22px;border-radius:11px;padding:0 8px;display:grid;place-items:center;font:600 12px 'Public Sans';background:rgba(255,255,255,.14);color:#fff}.ds-act{background:#fff;color:#14302B;font-weight:700}.ds-act span{background:#14302B}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Stockroom Daybook",
+    "overview": "A stockroom daybook is a ledger a person trusts at a glance: ruled rows, tabular figures, one pen colour for what is wrong. Stores follows that. The screen is paper-grey and white panels, numbers sit in aligned columns, and the only loud colours are the two that mean stock trouble. A store manager at a desk, or at the counter between tasks, should see what is short, why it is needed and what to do, without reading a paragraph.",
+    "keyCharacteristics": [
+      "Colour means state. Red is Out or short, amber is Low, neutral grey-green is fine, forest green is where you can act.",
+      "Every flagged item states its reason (the order or batch that needs it) beside its name.",
+      "Tabular figures everywhere a number is compared. Status is always shape plus word, never colour alone.",
+      "Layout responds to its container, so tables drop low-priority columns instead of overflowing.",
+      "Light by default for a lit desk; a full dark theme is one click away and remembered."
+    ],
+    "rules": [
+      { "name": "The Colour Means State Rule", "body": "Red and amber appear only on stock state and shortage. Nothing decorative may use them.", "section": "colors" },
+      { "name": "The Quiet Accent Rule", "body": "Forest green covers under a tenth of any screen: sidebar, one primary action, selection.", "section": "colors" },
+      { "name": "The Shape Plus Word Rule", "body": "Status is never colour alone. Out is a square, Low a diamond, OK a dot, and each carries its word.", "section": "colors" },
+      { "name": "The Tabular Rule", "body": "Any figure in a column or compared to another uses tabular numerals and is right-aligned.", "section": "typography" },
+      { "name": "The One Family Rule", "body": "No second display face. Hierarchy comes from size, weight and tracking.", "section": "typography" },
+      { "name": "The Container Decides Rule", "body": "A column hides because its panel is narrow, not because the window is.", "section": "layout" },
+      { "name": "The Aligned Edge Rule", "body": "The left edge of table text, list text and panel titles is one line.", "section": "layout" },
+      { "name": "The Flat Until Floating Rule", "body": "Surfaces at rest have no shadow. Only layers that overlay content may cast one.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do show why an item is short wherever it is flagged: the order or batch reference, and the customer.",
+      "Do pair every status colour with a shape and a word.",
+      "Do right-align and tabulate any number a person compares.",
+      "Do drop low-priority columns by container width and keep name and status.",
+      "Do keep one primary button per view, in Forest Ink.",
+      "Do label charts directly (end values, the minimum, the run-out) and size them to their container.",
+      "Do keep copy minimal: show state, not explanations."
+    ],
+    "donts": [
+      "Don't use red or amber for anything other than Out, Low, shortage or overdue.",
+      "Don't add decoration: no gradients, glass, coloured side stripes, hard offset shadows or gradient text.",
+      "Don't nest panels or stack same-size icon-and-text cards as page structure.",
+      "Don't let a table scroll sideways, clip text or wrap an item name past two lines.",
+      "Don't put a number in a bar segment that is too narrow to hold it.",
+      "Don't use a second typeface or monospace outside codes and document numbers.",
+      "Don't animate for decoration; motion only confirms state."
+    ]
+  }
+}

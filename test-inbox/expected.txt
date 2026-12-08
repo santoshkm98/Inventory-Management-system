@@ -1,0 +1,9 @@
+Made-up vendor mail, and what the inbox should make of each.
+
+01-confirmation.eml: Order update for PO-5107: delivery 21 Dec 2026
+02-delay.eml: Order update: PO-5080 moves to 23 Dec 2026; 3 customer order(s) get worse
+03-part-quantity.eml: Order update: only 3,720 of 6,200, shown as a warning
+04-quotation.eml: Quotation for REQ-1094: price and a 12 day lead time
+05-decline.eml: Decline to quote for REQ-1111
+06-unrelated.eml: Something else: no change proposed
+07-instructions.eml: Warnings for instructions in the text and an address not on record. Dismiss it
